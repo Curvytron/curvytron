@@ -31,6 +31,8 @@
         </h3>
         <div class="clearfix"></div>
 
+        <div ng-if="phones" ng-include="'js/views/rooms/phones.html'"></div>
+
         <div class="room-details">
 
             <div ng-if="hasTouch" class="touch">
@@ -72,7 +74,8 @@
                             <input type="text" colorpicker="hex" colorpicker-position="right" ng-model="player.color" ng-blur="setColor(player)" class="form-control player-color" name="color" placeholder="#CCCCCC" style="border-color: {{ player.color }};" maxlength="{{ ::colorMaxLength }}" />
                         </td>
                         <td class="col-keys">
-                            <button class="btn btn-default control"
+                            <span ng-if="phones && phones.owner(player)">{{ phones.seats.get(player) }} · {{ phones.owner(player).label }}</span>
+                            <button ng-hide="phones && phones.owner(player)" class="btn btn-default control"
                                 ng-repeat="control in ::player.controls track by $index"
                                 ng-click="control.toggle()"
                                 ng-class="{ 'active': control.mapper.listening }"

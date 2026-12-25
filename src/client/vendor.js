@@ -30,3 +30,13 @@ Object.assign(window, {
     GamepadMapper,
     TouchMapper,
 });
+
+// Keep optional, pinned SDK modules outside the always-loaded IIFE.
+const phones = document.querySelector('meta[name="controller-plus"]');
+if (phones) {
+    window.phoneRelay = phones.content;
+    window.loadPhoneControls = () => Promise.all(['relay-host', 'surface'].map(name => {
+        const path = '/js/controller-plus/src/' + name + '.mjs';
+        return import(/* @vite-ignore */ path);
+    }));
+}

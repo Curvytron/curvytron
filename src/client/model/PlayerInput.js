@@ -182,6 +182,8 @@ PlayerInput.prototype.onButton = function(e)
  */
 PlayerInput.prototype.onTouch = function(e)
 {
+    if (this.phone || e.target.closest?.('.phone-tools')) { return; }
+
     e.preventDefault();
 
     var center = this.width/2,
@@ -216,10 +218,20 @@ PlayerInput.prototype.onTouch = function(e)
  */
 PlayerInput.prototype.setActive = function(index, pressed)
 {
-    if (this.active[index] !== pressed) {
+    if (!this.phone && this.active[index] !== pressed) {
         this.active[index] = pressed;
         this.resolve();
     }
+};
+
+// A phone sends snapshots. Resolve both buttons together, including neutral
+// on simultaneous presses, without changing the player's saved bindings.
+PlayerInput.prototype.setPhone = function(enabled, left, right)
+{
+    this.phone = enabled;
+    this.active[0] = !!left;
+    this.active[1] = !!right;
+    this.resolve();
 };
 
 /**

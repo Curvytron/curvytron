@@ -26,6 +26,7 @@ function RoomsController($scope, $location, client)
     this.$location.search('password', null);
 
     // Hydrating the scope:
+    this.$scope.phonePlay       = !!window.phoneRelay;
     this.$scope.rooms           = this.repository.rooms;
     this.$scope.createRoom      = this.createRoom;
     this.$scope.join            = this.joinRoom;

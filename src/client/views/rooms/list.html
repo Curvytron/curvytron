@@ -40,6 +40,11 @@
             </form>
         </h2>
 
+        <p ng-if="::phonePlay">
+            To steer with a phone, create or join a room and choose <strong>Play by phone</strong>.
+            You can play solo.
+        </p>
+
         <table id="rooms" class="rooms table table-hover v-align-middle" ng-if="!rooms.isEmpty()">
             <tbody>
                 <tr ng-repeat="room in rooms.items track by room.name" ng-if="!room.game" ng-click="join(room)" class="room" ng-class="{private: !room.open}">

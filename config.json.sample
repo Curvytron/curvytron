@@ -1,6 +1,7 @@
 {
     "port": 8020,
     "curvytron2": null,
+    "controllerPlusRelay": null,
     "umami": {
         "src": null,
         "websiteId": null

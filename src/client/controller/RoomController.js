@@ -119,6 +119,10 @@ RoomController.prototype.onJoined = function(result)
         this.$scope.room = this.room;
 
         this.attachEvents();
+        if (window.phoneRelay) {
+            this.room.phones = this.room.phones || new PhoneControls(this.room, window.phoneRelay);
+            this.room.phones.attach(this);
+        }
         this.addProfileUser();
         this.requestDigestScope();
     } else {
@@ -136,6 +140,9 @@ RoomController.prototype.leaveRoom = function()
     var path = this.$location.path();
 
     if (this.room) {
+        if (this.room.phones) {
+            this.room.phones.detach(path === this.room.getGameUrl() && this.room.game && this.client.connected);
+        }
         if (path !== this.room.getGameUrl()) {
             this.repository.leave();
         }
