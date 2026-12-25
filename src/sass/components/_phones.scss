@@ -1,0 +1,92 @@
+.phone-tools {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+
+    button, .seat {
+        display: inline-block;
+        background: #41464e;
+        color: white;
+        border: 0;
+        padding: 9px 14px;
+        margin: 3px 0;
+        font: inherit;
+        overflow-wrap: anywhere;
+        max-width: 100%;
+    }
+
+    button {
+        cursor: pointer;
+
+        &:focus-visible { outline: 3px solid $color-info; }
+        &:hover { background: #525a65; }
+        &:disabled { opacity: .5; cursor: default; }
+    }
+
+    .phone-toggle, .primary {
+        background: $color-primary;
+        &:hover { background: darken($color-primary, 7%); }
+    }
+
+    .phone-panel {
+        background: $aside-background;
+        color: #fff;
+        padding: 18px;
+        max-width: 550px;
+        text-align: left;
+        overflow-wrap: anywhere;
+
+        p { margin: 12px 0; }
+        a { color: #8adfff; text-decoration: underline; }
+        strong { font-weight: 700; }
+    }
+
+    .phone-invite {
+        text-align: center;
+        margin: 16px 0;
+
+        img {
+            width: 270px;
+            max-width: 100%;
+            padding: 18px;
+            background: white;
+        }
+    }
+
+    .phone-row {
+        border-top: 1px solid #555;
+        padding: 12px 0;
+    }
+
+    .seat { border-left: 10px solid; }
+}
+
+#game-wrapper .phone-badge {
+    display: block;
+    font-size: 14px;
+    line-height: 18px;
+}
+
+#game-wrapper .phone-tools {
+    position: fixed;
+    z-index: 210;
+    top: 5px;
+    left: $aside-width - 108px;
+    margin: 0;
+
+    .phone-toggle { font-size: 14px; padding: 6px 9px; }
+
+    .phone-panel {
+        position: fixed;
+        top: 45px;
+        left: 5px;
+        max-height: calc(100vh - 55px);
+        max-width: min(365px, 96vw);
+        overflow-y: auto;
+        border: 1px solid #555;
+    }
+
+    @media (max-width: $screen-sm - 1) {
+        left: 5px;
+    }
+}

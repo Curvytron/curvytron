@@ -116,6 +116,10 @@ GameController.prototype.loadGame = function(game)
     this.$scope.game    = this.game;
     this.$scope.avatars = this.game.avatars.items;
 
+    if (this.room.phones) {
+        this.room.phones.attach(this);
+    }
+
     this.attachEvents();
 
     this.repository.on('round:new', this.onFirstRound);
@@ -170,6 +174,10 @@ GameController.prototype.onSpectate = function(e)
  */
 GameController.prototype.onExit = function()
 {
+    if (this.room.phones) {
+        this.room.phones.detach(this.$location.path() === this.room.getUrl() && !this.game.started && this.client.connected);
+    }
+
     if ((this.room && this.$location.path() !== this.room.getUrl()) || (this.game && this.game.started)) {
         this.repository.parent.leave();
         this.chat.clear();

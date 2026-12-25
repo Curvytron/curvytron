@@ -1,5 +1,6 @@
 <section>
     <section id="game-wrapper">
+        <div ng-if="phones && phones.locals.length" ng-include="'js/views/rooms/phones.html'"></div>
         <aside id="game-infos">
             <header><a href="/#/" class="logo"><img src="images/logo.svg" alt="Curvytron" id="logo" /> Curvytron</a></header>
             <div class="maxScore"><i class="icon-trophy"></i><span>{{ game.maxScore }}</span></div>
@@ -18,6 +19,10 @@
                     <span class="arrow" style="border-left-color: {{ ::avatar.player.color }};" ng-if="avatar.local"></span>
                     <span class="round-points" id="avatar-round-score-{{ ::avatar.id }}"></span>
                     <span class="player-name" title="{{ ::avatar.name }}">{{ ::avatar.name }}</span>
+                    <small class="phone-badge" ng-if="phones && phones.owner(avatar.player)" ng-style="{'color': avatar.player.color}">
+                        {{ phones.seats.get(avatar.player) }} · {{ phones.owner(avatar.player).label }}
+                        {{ phones.owner(avatar.player).connected ? '' : ' · Offline' }}
+                    </small>
                     <span class="score" id="avatar-score-{{ ::avatar.id }}">0</span>
                 </div>
             </div>
