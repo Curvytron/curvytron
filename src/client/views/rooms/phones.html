@@ -34,7 +34,7 @@
             </button>
             <p ng-if="!game">For more seats, use “Add a local player” in the lobby.</p>
             <div class="phone-row" ng-repeat="phone in phones.devices track by phone.id">
-                <strong>{{ phone.label }}</strong> · {{ phone.connected ? 'Paired' : 'Disconnected · return on the same phone' }}
+                <strong>{{ phone.label }}</strong> · {{ phone.connected ? 'Paired' : 'Disconnected · return in the original tab' }}
                 <div ng-if="phone.player">
                     <span class="seat" ng-style="{'border-color': phone.player.color}">{{ phone.seat }} · {{ phone.player.name }}</span>
                     <button type="button" ng-click="phones.release(phone); phones.refresh()">Use local controls</button>

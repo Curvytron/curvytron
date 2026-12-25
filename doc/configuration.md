@@ -93,7 +93,7 @@ reserved seats. This does not cap the game's local players. Spectators
 cannot steer. There is no CPU opponent or pause in the original game.
 
 Open **Phones** during a game to recover. A dropped phone goes neutral.
-Return on the same browser during the relay reservation (normally five
+Return in the original phone tab during the relay reservation (normally five
 minutes) to keep the assignment. Removing a phone frees its binding without
 deleting the local player. **Disconnect all phones** closes the invitation.
 Leaving the room or page also closes it. Rebuild with `controllerPlusRelay`
